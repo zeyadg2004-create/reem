@@ -4,7 +4,7 @@
   "use strict";
 
   var SALT = "reem::v1::";
-  var PASSWORD_HASH = "a05697c24c6ab9258d24f42ce1c0df0ece52087cc12886dfc394e6924f89d2b2";
+  var PASSWORD_HASH = "27557ae41e92fffeb77f5a8bc330b80836a5244d0ab8bf5e4e46d389b06f39a6";
   var SESSION_KEY = "reem.unlocked";
 
   function bytesToHex(bytes) {
