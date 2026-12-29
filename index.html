@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1c2e">
+<title>REEM — مساحة من الاحتمالات</title>
+<meta name="description" content="مساحة خاصة فيها 500 فكرة صغيرة في 25 مجالًا، وصندوق مفاجآت، ودفتر كتابة، وركن أمنيات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1b2e'/%3E%3Cpath d='M32 8 L38 26 L56 32 L38 38 L32 56 L26 38 L8 32 L26 26 Z' fill='%23d8b26a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="bg-stars" aria-hidden="true"></div>
+
+<!-- ===== بوابة كلمة المرور ===== -->
+<div id="gate" class="gate">
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-ornament" aria-hidden="true">✦</div>
+    <h1 id="gate-title" class="gate-logo">REEM</h1>
+    <p class="gate-sub">مساحة من الاحتمالات</p>
+    <p class="gate-lead">المساحة دي خاصة، اكتبي كلمة المرور وهتفتح على طول.</p>
+    <form id="gate-form" autocomplete="off" novalidate>
+      <label class="sr-only" for="gate-pass">كلمة المرور</label>
+      <input id="gate-pass" name="pass" type="password" inputmode="text" placeholder="كلمة المرور" autocomplete="current-password" required>
+      <button type="submit" class="btn btn-primary">دخول</button>
+      <p id="gate-msg" class="gate-msg" role="alert" aria-live="polite"></p>
+    </form>
+    <p class="gate-note">
+      ملاحظة: دي حماية بسيطة محلية لملف ثابت (كلمة المرور محفوظة كـ hash ومش بتتبعت لأي مكان)، ومش أمان حقيقي.
+      لو الموقع اتفتح للعامة على النت، أي حد يقدر يوصل لملفاته؛ للحماية الحقيقية لازم حماية من الاستضافة نفسها (زي حماية بكلمة مرور على منصة النشر) أو سيرفر بتسجيل دخول.
+    </p>
+  </div>
+</div>
+
+<!-- ===== التطبيق ===== -->
+<div id="app" hidden>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="REEM — الرئيسية">
+        <span class="brand-en">REEM</span>
+        <span class="brand-ar">مساحة من الاحتمالات</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="أقسام الموقع">
+        <a href="#home" data-nav="home">الرئيسية</a>
+        <a href="#ideas" data-nav="ideas">الأفكار</a>
+        <a href="#random" data-nav="random">عشوائية</a>
+        <a href="#surprises" data-nav="surprises">المفاجآت</a>
+        <a href="#notes" data-nav="notes">الكتابة</a>
+        <a href="#moments" data-nav="moments">اللحظات</a>
+        <a href="#wishes" data-nav="wishes">الأمنيات</a>
+        <a href="#today" data-nav="today">تحدي اليوم</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- الرئيسية -->
+    <section class="section" id="sec-home" data-section="home">
+      <div class="hero">
+        <p class="hero-kicker">✦ مساحة خاصة ✦</p>
+        <h1 class="hero-title">أهلًا ريم</h1>
+        <p class="hero-tag">مساحة من الاحتمالات</p>
+        <p class="hero-intro">
+          هنا خمسمية فكرة صغيرة موزعة على خمسة وعشرين مجال، ومفيش حاجة لازم تعمليها.
+          خدي اللي يريحك، وسيبي اللي مش وقته، وارجعي وقت ما تحبي.
+          كل حاجة بتكتبيها أو بتحفظيها هنا بتفضل على جهازك إنتِ بس.
+        </p>
+        <div class="hero-actions">
+          <a href="#ideas" class="btn btn-primary">ابدئي من مكتبة الأفكار</a>
+          <a href="#random" class="btn btn-ghost">فكرة عشوائية</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>٥٠٠</strong><span>فكرة</span></div>
+          <div class="stat"><strong>٢٥</strong><span>مجالًا</span></div>
+          <div class="stat"><strong>٨</strong><span>مساحات</span></div>
+        </div>
+      </div>
+
+      <div class="quick-grid" aria-label="أقسام الموقع">
+        <a class="quick-card" href="#ideas">
+          <span class="quick-icon" aria-hidden="true">✦</span>
+          <h3>مكتبة الأفكار</h3>
+          <p>٥٠٠ فكرة مرتبة حسب المجال، بحث فوري ومفضلة بتفضل محفوظة.</p>
+        </a>
+        <a class="quick-card" href="#random">
+          <span class="quick-icon" aria-hidden="true">✧</span>
+          <h3>فكرة عشوائية</h3>
+          <p>فكرة واحدة تظهر بضغطة، وكل مرة مختلفة عن اللي قبلها.</p>
+        </a>
+        <a class="quick-card" href="#surprises">
+          <span class="quick-icon" aria-hidden="true">❖</span>
+          <h3>صندوق المفاجآت</h3>
+          <p>بطاقات مقفولة، كل واحدة بتفتحيها تلاقي فيها رسالة أو نشاط أو فكرة.</p>
+        </a>
+        <a class="quick-card" href="#notes">
+          <span class="quick-icon" aria-hidden="true">✎</span>
+          <h3>مساحة الكتابة</h3>
+          <p>دفتر صغير تكتبي فيه خواطرك وتحفظيها على جهازك.</p>
+        </a>
+        <a class="quick-card" href="#moments">
+          <span class="quick-icon" aria-hidden="true">◉</span>
+          <h3>معرض اللحظات</h3>
+          <p>صور تضيفيها من جهازك مع تعليق صغير لكل صورة.</p>
+        </a>
+        <a class="quick-card" href="#wishes">
+          <span class="quick-icon" aria-hidden="true">☽</span>
+          <h3>ركن الأمنيات</h3>
+          <p>أمنيات قريبة وأمنيات بعيدة، وكل ما تتحقق تعلّمي عليها.</p>
+        </a>
+        <a class="quick-card" href="#today">
+          <span class="quick-icon" aria-hidden="true">✺</span>
+          <h3>تحدي اليوم</h3>
+          <p>تحدي واحد خفيف كل يوم، وعلامة لما تخلصيه.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- مكتبة الأفكار -->
+    <section class="section" id="sec-ideas" data-section="ideas">
+      <div class="section-head">
+        <h2>مكتبة الأفكار</h2>
+        <p class="section-sub">٥٠٠ فكرة في ٢٥ مجالًا. ابحثي، فلترتي، واحتفظي باللي يعجبك.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <label class="sr-only" for="ideaSearch">بحث في الأفكار</label>
+          <input id="ideaSearch" type="search" placeholder="ابحثي عن فكرة بالكلمات..." autocomplete="off">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+        </div>
+        <button id="favFilter" class="chip chip-fav" type="button" aria-pressed="false">★ المفضلة <span id="favCount">0</span></button>
+      </div>
+
+      <div class="chips" id="catChips" role="tablist" aria-label="تصفية حسب المجال"></div>
+
+      <p class="result-count" id="ideaCount" aria-live="polite"></p>
+
+      <div class="ideas-grid" id="ideasGrid"></div>
+
+      <div class="empty hidden" id="ideasEmpty">
+        <span aria-hidden="true">✧</span>
+        <p id="ideasEmptyText">مفيش أفكار مطابقة للبحث ده.</p>
+      </div>
+
+      <div class="more-wrap">
+        <button id="loadMore" class="btn btn-ghost hidden" type="button">عرض المزيد</button>
+      </div>
+    </section>
+
+    <!-- فكرة عشوائية -->
+    <section class="section" id="sec-random" data-section="random">
+      <div class="section-head">
+        <h2>فكرة عشوائية</h2>
+        <p class="section-sub">اضغطي الزر وهتظهر فكرة جديدة، مختلفة عن اللي قبلها.</p>
+      </div>
+
+      <div class="random-card" id="randomCard" aria-live="polite">
+        <div class="random-top">
+          <span class="idea-num" id="randomNum">#—</span>
+          <span class="idea-cat" id="randomCat">—</span>
+        </div>
+        <p class="random-text" id="randomText">اضغطي على «فكرة تانية» عشان نبدأ.</p>
+        <div class="random-actions">
+          <button id="randomFav" class="icon-btn" type="button" aria-pressed="false" aria-label="أضيفي للمفضلة">☆</button>
+        </div>
+      </div>
+
+      <div class="center">
+        <button id="randomBtn" class="btn btn-primary" type="button">فكرة تانية</button>
+      </div>
+    </section>
+
+    <!-- صندوق المفاجآت -->
+    <section class="section" id="sec-surprises" data-section="surprises">
+      <div class="section-head">
+        <h2>صندوق المفاجآت</h2>
+        <p class="section-sub">بطاقات مقفولة. افتحي واحدة، أو أكثر، على راحتك. البطاقات المفتوحة بتفضل مفتوحة لحد ما تبدأي يوم جديد.</p>
+      </div>
+      <div class="surprise-grid" id="surpriseGrid"></div>
+      <div class="center">
+        <button id="resetSurprises" class="btn btn-ghost" type="button">إعادة إغلاق البطاقات</button>
+      </div>
+    </section>
+
+    <!-- مساحة الكتابة -->
+    <section class="section" id="sec-notes" data-section="notes">
+      <div class="section-head">
+        <h2>مساحة الكتابة</h2>
+        <p class="section-sub">دفترك الصغير. اكتبي براحتك، واحفظي. كل حاجة بتتخزن على جهازك إنتِ بس.</p>
+      </div>
+
+      <div class="notes-layout">
+        <div class="notes-editor card">
+          <label class="sr-only" for="noteTitle">عنوان الملاحظة</label>
+          <input id="noteTitle" class="note-title" type="text" placeholder="عنوان الملاحظة" maxlength="120">
+          <label class="sr-only" for="noteBody">نص الملاحظة</label>
+          <textarea id="noteBody" class="note-body" placeholder="اكتبي هنا..." rows="10"></textarea>
+          <div class="note-actions">
+            <button id="noteSave" class="btn btn-primary" type="button">حفظ الملاحظة</button>
+            <button id="noteNew" class="btn btn-ghost" type="button">ملاحظة جديدة</button>
+            <span id="noteStatus" class="note-status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="notes-list-wrap">
+          <h3 class="mini-title">ملاحظاتي <span id="notesCount">0</span></h3>
+          <ul id="notesList" class="notes-list"></ul>
+          <div class="empty hidden" id="notesEmpty">
+            <span aria-hidden="true">✎</span>
+            <p>لسه مفيش ملاحظات. اكتبي أول واحدة واحفظيها.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- معرض اللحظات -->
+    <section class="section" id="sec-moments" data-section="moments">
+      <div class="section-head">
+        <h2>معرض اللحظات</h2>
+        <p class="section-sub">ضيفي صور من جهازك واكتبي معاها تعليق صغير. الصور بتتحفظ محليًا في المتصفح.</p>
+      </div>
+
+      <div class="upload-row">
+        <label class="btn btn-primary file-label" for="momentFile">إضافة صور</label>
+        <input id="momentFile" type="file" accept="image/*" multiple hidden>
+        <span class="upload-hint" id="momentsHint">الصور بتتصغّر تلقائيًا عشان تتسع في المساحة المحلية.</span>
+      </div>
+
+      <div class="moments-grid" id="momentsGrid"></div>
+
+      <div class="empty hidden" id="momentsEmpty">
+        <span aria-hidden="true">◉</span>
+        <p>المعرض فاضي. أول صورة بتحبيها بتنور المكان.</p>
+      </div>
+    </section>
+
+    <!-- ركن الأمنيات -->
+    <section class="section" id="sec-wishes" data-section="wishes">
+      <div class="section-head">
+        <h2>ركن الأمنيات</h2>
+        <p class="section-sub">أمنيات قريبة، وأمنيات بعيدة. اكتبي وأضيفي، وعلّمي على اللي تتحقق.</p>
+      </div>
+
+      <form class="wish-form card" id="wishForm" autocomplete="off">
+        <label class="sr-only" for="wishText">الأمنية</label>
+        <input id="wishText" type="text" placeholder="اكتبي أمنيتك..." maxlength="200" required>
+        <label class="sr-only" for="wishScope">نوع الأمنية</label>
+        <select id="wishScope">
+          <option value="near">قريبة</option>
+          <option value="far">بعيدة</option>
+        </select>
+        <button type="submit" class="btn btn-primary">أضيفي</button>
+      </form>
+
+      <div class="wishes-columns">
+        <div class="wish-col">
+          <h3 class="mini-title">قريبة <span id="nearCount">0</span></h3>
+          <ul class="wish-list" id="wishNear"></ul>
+        </div>
+        <div class="wish-col">
+          <h3 class="mini-title">بعيدة <span id="farCount">0</span></h3>
+          <ul class="wish-list" id="wishFar"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- تحدي اليوم -->
+    <section class="section" id="sec-today" data-section="today">
+      <div class="section-head">
+        <h2>تحدي اليوم</h2>
+        <p class="section-sub">تحدي خفيف واحد كل يوم. مش لازم، بس لو عملتيه علّمي عليه.</p>
+      </div>
+
+      <div class="today-card card">
+        <p class="today-date" id="todayDate">—</p>
+        <p class="today-text" id="todayText">—</p>
+        <button id="todayDone" class="btn btn-primary" type="button" aria-pressed="false">أنجزته النهارده</button>
+        <p class="today-state" id="todayState" aria-live="polite"></p>
+      </div>
+
+      <div class="today-history card" id="todayHistoryWrap">
+        <h3 class="mini-title">آخر أسبوعين</h3>
+        <div class="day-dots" id="dayDots" aria-label="أيام إنجاز التحدي"></div>
+        <p class="today-total" id="todayTotal"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>REEM · مساحة من الاحتمالات</p>
+    <p class="footer-small">كل حاجة هنا بتتحفظ على جهازك، ومفيش حاجة بتتبعت لحد.</p>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/sha256.js"></script>
+<script src="js/ideas.js"></script>
+<script src="js/app.js"></script>
+<script src="js/gate.js"></script>
+</body>
+</html>
