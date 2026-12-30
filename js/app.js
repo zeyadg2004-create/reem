@@ -90,7 +90,7 @@
   if (!Array.isArray(state.wishes)) state.wishes = [];
 
   /* ================= التنقل ================= */
-  var SECTIONS = ["home", "ideas", "random", "surprises", "notes", "moments", "wishes", "today"];
+  var SECTIONS = ["home", "ideas", "languages", "random", "surprises", "notes", "moments", "wishes", "today"];
 
   function go(name, fromHash) {
     if (SECTIONS.indexOf(name) === -1) name = "home";
@@ -109,6 +109,7 @@
       try { history.replaceState(null, "", "#" + name); } catch (e) { location.hash = name; }
     }
 
+    if (name === "languages" && window.REEM_LANG && typeof window.REEM_LANG.open === "function") window.REEM_LANG.open();
     if (name === "random" && state.randomId == null) pickRandom();
     if (name === "today") renderToday();
     if (name === "notes") renderNotesList();
@@ -672,6 +673,7 @@
     renderWishes();
     renderToday();
     updateFavUI();
+    if (window.REEM_LANG && typeof window.REEM_LANG.init === "function") window.REEM_LANG.init();
 
     var search = $("#ideaSearch");
     if (search) {
