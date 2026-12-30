@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1b2e'/%3E%3Cpath d='M32 8 L38 26 L56 32 L38 38 L32 56 L26 38 L8 32 L26 26 Z' fill='%23d8b26a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/languages.css">
 </head>
 <body>
 
@@ -48,6 +49,7 @@
       <nav class="nav" id="nav" aria-label="أقسام الموقع">
         <a href="#home" data-nav="home">الرئيسية</a>
         <a href="#ideas" data-nav="ideas">الأفكار</a>
+        <a href="#languages" data-nav="languages">ثلاث لغات</a>
         <a href="#random" data-nav="random">عشوائية</a>
         <a href="#surprises" data-nav="surprises">المفاجآت</a>
         <a href="#notes" data-nav="notes">الكتابة</a>
@@ -78,7 +80,7 @@
         <div class="hero-stats">
           <div class="stat"><strong>٥٠٠</strong><span>فكرة</span></div>
           <div class="stat"><strong>٢٥</strong><span>مجالًا</span></div>
-          <div class="stat"><strong>٨</strong><span>مساحات</span></div>
+          <div class="stat"><strong>٩</strong><span>مساحات</span></div>
         </div>
       </div>
 
@@ -117,6 +119,11 @@
           <span class="quick-icon" aria-hidden="true">✺</span>
           <h3>تحدي اليوم</h3>
           <p>تحدي واحد خفيف كل يوم، وعلامة لما تخلصيه.</p>
+        </a>
+        <a class="quick-card" href="#languages">
+          <span class="quick-icon" aria-hidden="true">✺</span>
+          <h3>ثلاث لغات وقلب واحد</h3>
+          <p>٣٠٠ رسالة بالمصري والدارجة والفرنسي، وقاموس ١٠٠ مفردة.</p>
         </a>
       </div>
     </section>
@@ -291,6 +298,11 @@
       </div>
     </section>
 
+    <!-- عالم بثلاث لغات وقلب واحد -->
+    <section class="section" id="sec-languages" data-section="languages">
+      <div id="langRoot" class="lang-world" dir="rtl"></div>
+    </section>
+
   </main>
 
   <footer class="footer">
@@ -303,6 +315,8 @@
 
 <script src="js/sha256.js"></script>
 <script src="js/ideas.js"></script>
+<script src="js/languages-data.js"></script>
+<script src="js/languages.js"></script>
 <script src="js/app.js"></script>
 <script src="js/gate.js"></script>
 </body>
